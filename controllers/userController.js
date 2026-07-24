@@ -3,6 +3,9 @@ import { body, validationResult, matchedData } from 'express-validator'
 
 const alphaErr = "must only contain letters.";
 const lenghtErr = "must be betwen 1 and 10 characters."
+const emailErr = "write a valid email"
+const ageError = "You must be a real person and over 18 years of age"
+const bioError = "You can only enter 200 characters"
 
 const validateUser = [
     body("firstName").trim()
@@ -10,6 +13,12 @@ const validateUser = [
     body("lastName").trim()
         .isAlpha().withMessage(`Last name ${alphaErr}`)
         .isLength({ min: 1, max: 10 }).withMessage(`Last Name ${lenghtErr}`),
+    body("email").trim().notEmpty()
+        .isEmail().withMessage(emailErr),
+    body('age').trim().optional()
+        .isInt({ min: 18, max: 120 }).withMessage(ageError),
+    body('biography').trim().optional()
+        .isLength({ max: 200 }).withMessage(bioError)
 ];
 
 export const usersListGet = (req, res) => {

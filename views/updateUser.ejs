@@ -12,11 +12,25 @@
         <%= title %>
     </h1>
     <%- include("partials/errors.ejs") %>
-        <form action="/<%= user.id %>/update" method="POST">
-            <input type="text" name="firstName" value="<%= user.firstName %>" required>
-            <input type="text" name="lastName" value="<%= user.lastName %>" required>
-            <button type="submit">Update User</button>
-        </form>
+        <form action="/create" method="POST" style="padding: 10px; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 20px;">
+                <label for="firstName">First Name: </label>
+                <input type="text" name="firstName" id="firstName" required>
+                <label for="lastName">Last Name: </label>
+                <input type="text" name="lastName" id="lastName" required>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <label for="email">Email: </label>
+                <input type="text" name="email" id="email" required>
+                <label for="age">Age: </label>
+                <input type="number" name="age" id="age">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 400px;">
+                <label for="biography">Biography: </label>
+                <textarea name="biography" id="biography" rows="4" cols="50"></textarea>
+            </div>
+            <button type="submit" style="max-width: 100px;">Submit</button>
+        </form><br><br>
         <a href="/">Back to home</a>
 </body>
 
