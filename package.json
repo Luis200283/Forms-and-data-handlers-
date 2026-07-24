@@ -1,0 +1,26 @@
+{
+  "name": "forms-and-data-handlers-",
+  "version": "1.0.0",
+  "description": "Interacción con formularios y solicitudes post a través de express-validator",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Luis200283/Forms-and-data-handlers-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Luis200283/Forms-and-data-handlers-/issues"
+  },
+  "homepage": "https://github.com/Luis200283/Forms-and-data-handlers-#readme",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2"
+  }
+}
