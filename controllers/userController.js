@@ -25,6 +25,8 @@ export const usersListGet = (req, res) => {
     res.render("index", {
         title: "User list",
         users: usersStorage.getUsers(),
+        placeholder: 'search...',
+        notFound: ''
     });
 };
 
@@ -44,8 +46,8 @@ export const usersCreatePost = [
                 errors: errors.array(),
             });
         }
-        const { firstName, lastName } = matchedData(req);
-        usersStorage.addUser({ firstName, lastName });
+        const { firstName, lastName, email, age, biography } = matchedData(req);
+        usersStorage.addUser({ firstName, lastName, email, age, biography });
         res.redirect("/");
     }
 ]
@@ -71,7 +73,7 @@ export const usersUpdatePost = [
             });
         }
         const { firstName, lastName } = matchedData(req);
-        usersStorage.updateUser(req.params.id, { firstName, lastName });
+        usersStorage.updateUser(req.params.id, { firstName, lastName, email, age, biography });
         res.redirect("/");
     }
 ];
@@ -80,3 +82,14 @@ export const usersDeletePost = (req, res) => {
     usersStorage.deleteUser(req.params.id);
     res.redirect("/");
 };
+
+export const searchUsers = (req, res) => {
+    const { search } = req.query;
+    const user = usersStorage.searchUser(search);
+    res.render("index", {
+        title: "User list",
+        users: user,
+        placeholder: search,
+        notFound: `"${search}" Not Found`
+    });
+}

@@ -12,22 +12,40 @@
     <h1>
         <%= title %>
     </h1>
-    <ul>
-        <% if (locals.users) { %>
-            <% users.forEach(function(user) { %>
-                <li>
-                    ID: <%= user.id %>, Name: <%= user.firstName %>
-                    <%= user.lastName %>
-                    <a href="/<%= user.id %>/update">Update</a>
-                    <form action="/<%= user.id %>/delete" method="POST" style="display:inline;">
-                        <button type="submit" onclick="return confirm('Are you sure you want to delete this user?');">Delete</button>
-                    </form>
-                </li>
-            <% }); %>
-        <% } %>
+    <form action="/search" style="margin-bottom: 20px;">
+        <label for="search"></label>
+        <input type="text" name="search" id="search" placeholder="<%= placeholder %>" required>
+        <button type="submit">Search</button>
+    </form>
+    <div>
+        <a href="/create">Create a user</a>
+    </div>
+    <% if (users[0]) { %>
+    <% users.forEach(function(user) { %>
+    <ul style="border: 2px solid black; padding: 10px 30px; max-width: 250px; margin-bottom: 20px;">
+        <li>ID: <%= user.id %>
+        </li>
+        <li>Name:
+            <%= user.firstName %>
+            <%= user.lastName %>
+        </li>
+        <li>Age: <%= user.age %>
+        </li>
+        <li>Email: <%= user.email %>
+        </li>
+        <li>biography: <%= user.biography %>
+        </li>
+        <li style="list-style-type: ''; margin-top: 10px;">
+            <a href="/<%= user.id %>/update">Update</a>
+            <form action="/<%= user.id %>/delete" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('Are you sure you want to delete this user?');">Delete</button>
+            </form>
+        </li>
     </ul>
-
-    <a href="/create">Create a user</a>
+    <% }); %>
+    <% } else { %>
+    <h3> <%= notFound %> </h3>
+    <% } %>
 </body>
 
 </html>
